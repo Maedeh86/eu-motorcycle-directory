@@ -1,0 +1,55 @@
+[
+  {
+    "name": "Your Shop Name",
+    "country": "Country Name (e.g., Germany, France, Italy)",
+    "city": "City Name",
+    "address": "Full street address with postal code",
+    "phone": "Phone number with country code (e.g., +49 30 12345678)",
+    "email": "contact@email.com",
+    "website": "https://yourwebsite.com",
+    "coordinates": {
+      "lat": 52.5200,
+      "lng": 13.4050
+    },
+    "services": [
+      "General Repair",
+      "Engine Overhaul",
+      "Tire Service",
+      "Electrical",
+      "Brake Service",
+      "Oil Change",
+      "Suspension",
+      "Custom Work",
+      "Performance Tuning",
+      "Restoration",
+      "Racing Prep",
+      "Welding",
+      "Chain Service",
+      "Inspection",
+      "Parts Sales",
+      "Custom Paint"
+    ],
+    "brands": [
+      "BMW",
+      "Ducati",
+      "Honda",
+      "Yamaha",
+      "Kawasaki",
+      "Suzuki",
+      "Triumph",
+      "Harley-Davidson",
+      "KTM",
+      "Aprilia",
+      "MV Agusta",
+      "Royal Enfield"
+    ],
+    "certifications": [
+      "List any certifications",
+      "e.g., ISO 9001, TÜV Certified, Brand Authorized"
+    ],
+    "hours": "Opening hours (e.g., Mon-Fri: 8:00-18:00, Sat: 9:00-14:00)",
+    "priceRange": "€ (budget) or €€ (moderate) or €€€ (premium) or €€€€ (luxury)",
+    "rating": 4.8,
+    "reviews": 127
+  }
+]

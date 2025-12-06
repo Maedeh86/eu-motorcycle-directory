@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EU Motorcycle Repair Shop Directory</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .subtitle {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .search-filter-section {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+        }
+
+        .search-bar {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .search-bar input {
+            flex: 1;
+            min-width: 250px;
+            padding: 12px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .search-bar input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .filters {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .filter-group label {
+            font-size: 12px;
+            font-weight: 600;
+            color: #666;
+            text-transform: uppercase;
+        }
+
+        .filter-group select {
+            padding: 10px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            background: white;
+            cursor: pointer;
+            min-width: 180px;
+        }
+
+        .stats {
+            text-align: center;
+            color: #666;
+            margin-top: 15px;
+            font-weight: 600;
+        }
+
+        .shops-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .shop-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .shop-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .shop-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .shop-name {
+            font-size: 1.4em;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .shop-country {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.75em;
+            font-weight: 600;
+        }
+
+        .shop-info {
+            margin-bottom: 15px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: start;
+            margin-bottom: 8px;
+            font-size: 0.95em;
+            color: #555;
+        }
+
+        .info-icon {
+            margin-right: 10px;
+            color: #667eea;
+            font-weight: bold;
+            min-width: 20px;
+        }
+
+        .services-section {
+            margin-bottom: 15px;
+        }
+
+        .section-title {
+            font-size: 0.9em;
+            font-weight: 600;
+            color: #666;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .services-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .service-tag {
+            background: #f0f0f0;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.8em;
+            color: #555;
+        }
+
+        .business-details {
+            margin-top: auto;
+            padding-top: 15px;
+            border-top: 2px solid #f0f0f0;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+            font-size: 0.9em;
+        }
+
+        .detail-label {
+            color: #888;
+            font-weight: 600;
+        }
+
+        .detail-value {
+            color: #333;
+        }
+
+        .rating {
+            color: #ffa500;
+            font-weight: bold;
+        }
+
+        .contact-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .contact-buttons button {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .btn-website {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-website:hover {
+            background: #5568d3;
+        }
+
+        .btn-call {
+            background: #4caf50;
+            color: white;
+        }
+
+        .btn-call:hover {
+            background: #45a049;
+        }
+
+        .no-results {
+            text-align: center;
+            background: white;
+            padding: 60px 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .no-results h2 {
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .no-results p {
+            color: #999;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .shops-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .search-bar {
+                flex-direction: column;
+            }
+
+            .search-bar input {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏍️ EU Motorcycle Repair Shop Directory</h1>
+            <p class="subtitle">Find trusted motorcycle repair services across Europe</p>
+        </header>
+
+        <div class="search-filter-section">
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Search by name, city, or service...">
+            </div>
+
+            <div class="filters">
+                <div class="filter-group">
+                    <label>Country</label>
+                    <select id="countryFilter">
+                        <option value="">All Countries</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label>Service Type</label>
+                    <select id="serviceFilter">
+                        <option value="">All Services</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label>Brand Specialization</label>
+                    <select id="brandFilter">
+                        <option value="">All Brands</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="stats" id="stats">
+                Showing <span id="resultCount">0</span> shops
+            </div>
+        </div>
+
+        <div class="shops-grid" id="shopsGrid">
+            <!-- Shop cards will be inserted here -->
+        </div>
+    </div>
+
+    <script>
+        // Sample data structure - Replace with your actual data
+        const shopsData = [
+            {
+                name: "MotoTech Berlin",
+                country: "Germany",
+                city: "Berlin",
+                address: "Hauptstraße 123, 10115 Berlin",
+                phone: "+49 30 12345678",
+                email: "info@mototech-berlin.de",
+                website: "https://mototech-berlin.de",
+                coordinates: { lat: 52.5200, lng: 13.4050 },
+                services: ["General Repair", "Engine Overhaul", "Tire Service", "Electrical", "Custom Paint"],
+                brands: ["BMW", "Ducati", "Honda", "Yamaha"],
+                certifications: ["TÜV Certified", "BMW Authorized"],
+                hours: "Mon-Fri: 8:00-18:00, Sat: 9:00-14:00",
+                priceRange: "€€€",
+                rating: 4.8,
+                reviews: 127
+            },
+            {
+                name: "Paris Moto Service",
+                country: "France",
+                city: "Paris",
+                address: "15 Rue de la République, 75011 Paris",
+                phone: "+33 1 23456789",
+                email: "contact@parismoto.fr",
+                website: "https://parismoto.fr",
+                coordinates: { lat: 48.8566, lng: 2.3522 },
+                services: ["General Repair", "Suspension", "Brake Service", "Oil Change", "Inspection"],
+                brands: ["Kawasaki", "Suzuki", "Triumph", "Harley-Davidson"],
+                certifications: ["ISO 9001"],
+                hours: "Mon-Sat: 9:00-19:00",
+                priceRange: "€€",
+                rating: 4.6,
+                reviews: 89
+            },
+            {
+                name: "Milano Motorcycles",
+                country: "Italy",
+                city: "Milan",
+                address: "Via Roma 45, 20121 Milano",
+                phone: "+39 02 1234567",
+                email: "info@milanomotorcycles.it",
+                website: "https://milanomotorcycles.it",
+                coordinates: { lat: 45.4642, lng: 9.1900 },
+                services: ["General Repair", "Performance Tuning", "Racing Prep", "Tire Service", "Parts Sales"],
+                brands: ["Ducati", "Aprilia", "MV Agusta", "KTM"],
+                certifications: ["Ducati Authorized", "Aprilia Specialist"],
+                hours: "Mon-Fri: 8:30-18:30, Sat: 9:00-13:00",
+                priceRange: "€€€€",
+                rating: 4.9,
+                reviews: 156
+            },
+            {
+                name: "Amsterdam Bike Workshop",
+                country: "Netherlands",
+                city: "Amsterdam",
+                address: "Prinsengracht 234, 1016 HG Amsterdam",
+                phone: "+31 20 1234567",
+                email: "service@amsterdambikelab.nl",
+                website: "https://amsterdambikelab.nl",
+                coordinates: { lat: 52.3676, lng: 4.9041 },
+                services: ["General Repair", "Electrical", "Welding", "Custom Work", "Restoration"],
+                brands: ["BMW", "Honda", "Yamaha", "Royal Enfield"],
+                certifications: ["Master Mechanic Certified"],
+                hours: "Tue-Sat: 10:00-18:00",
+                priceRange: "€€",
+                rating: 4.7,
+                reviews: 94
+            },
+            {
+                name: "Barcelona Moto Garage",
+                country: "Spain",
+                city: "Barcelona",
+                address: "Carrer de Aragón 89, 08015 Barcelona",
+                phone: "+34 93 1234567",
+                email: "hola@bcnmoto.es",
+                website: "https://bcnmoto.es",
+                coordinates: { lat: 41.3851, lng: 2.1734 },
+                services: ["General Repair", "Tire Service", "Oil Change", "Brake Service", "Chain Service"],
+                brands: ["Honda", "Yamaha", "Suzuki", "Kawasaki"],
+                certifications: ["Honda Authorized"],
+                hours: "Mon-Fri: 9:00-14:00, 16:00-20:00",
+                priceRange: "€",
+                rating: 4.5,
+                reviews: 73
+            }
+        ];
+
+        let filteredShops = [...shopsData];
+
+        // Extract unique values for filters
+        const countries = [...new Set(shopsData.map(shop => shop.country))].sort();
+        const allServices = [...new Set(shopsData.flatMap(shop => shop.services))].sort();
+        const allBrands = [...new Set(shopsData.flatMap(shop => shop.brands))].sort();
+
+        // Populate filter dropdowns
+        const countryFilter = document.getElementById('countryFilter');
+        countries.forEach(country => {
+            const option = document.createElement('option');
+            option.value = country;
+            option.textContent = country;
+            countryFilter.appendChild(option);
+        });
+
+        const serviceFilter = document.getElementById('serviceFilter');
+        allServices.forEach(service => {
+            const option = document.createElement('option');
+            option.value = service;
+            option.textContent = service;
+            serviceFilter.appendChild(option);
+        });
+
+        const brandFilter = document.getElementById('brandFilter');
+        allBrands.forEach(brand => {
+            const option = document.createElement('option');
+            option.value = brand;
+            option.textContent = brand;
+            brandFilter.appendChild(option);
+        });
+
+        // Render shops
+        function renderShops(shops) {
+            const grid = document.getElementById('shopsGrid');
+            const resultCount = document.getElementById('resultCount');
+
+            resultCount.textContent = shops.length;
+
+            if (shops.length === 0) {
+                grid.innerHTML = `
+                    <div class="no-results">
+                        <h2>No shops found</h2>
+                        <p>Try adjusting your search or filters</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = shops.map(shop => `
+                <div class="shop-card">
+                    <div class="shop-header">
+                        <div>
+                            <div class="shop-name">${shop.name}</div>
+                            <span class="shop-country">${shop.country}</span>
+                        </div>
+                    </div>
+
+                    <div class="shop-info">
+                        <div class="info-item">
+                            <span class="info-icon">📍</span>
+                            <span>${shop.address}</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-icon">📞</span>
+                            <span>${shop.phone}</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-icon">✉️</span>
+                            <span>${shop.email}</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-icon">🕐</span>
+                            <span>${shop.hours}</span>
+                        </div>
+                    </div>
+
+                    <div class="services-section">
+                        <div class="section-title">Services</div>
+                        <div class="services-list">
+                            ${shop.services.map(service => `<span class="service-tag">${service}</span>`).join('')}
+                        </div>
+                    </div>
+
+                    <div class="services-section">
+                        <div class="section-title">Brand Specializations</div>
+                        <div class="services-list">
+                            ${shop.brands.map(brand => `<span class="service-tag">${brand}</span>`).join('')}
+                        </div>
+                    </div>
+
+                    <div class="business-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Rating:</span>
+                            <span class="rating">⭐ ${shop.rating} (${shop.reviews} reviews)</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Price Range:</span>
+                            <span class="detail-value">${shop.priceRange}</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Certifications:</span>
+                            <span class="detail-value">${shop.certifications.join(', ')}</span>
+                        </div>
+                    </div>
+
+                    <div class="contact-buttons">
+                        <button class="btn-website" onclick="window.open('${shop.website}', '_blank')">Visit Website</button>
+                        <button class="btn-call" onclick="window.location.href='tel:${shop.phone}'">Call Now</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Filter and search functionality
+        function applyFilters() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const selectedCountry = document.getElementById('countryFilter').value;
+            const selectedService = document.getElementById('serviceFilter').value;
+            const selectedBrand = document.getElementById('brandFilter').value;
+
+            filteredShops = shopsData.filter(shop => {
+                const matchesSearch = !searchTerm ||
+                    shop.name.toLowerCase().includes(searchTerm) ||
+                    shop.city.toLowerCase().includes(searchTerm) ||
+                    shop.services.some(s => s.toLowerCase().includes(searchTerm)) ||
+                    shop.brands.some(b => b.toLowerCase().includes(searchTerm));
+
+                const matchesCountry = !selectedCountry || shop.country === selectedCountry;
+                const matchesService = !selectedService || shop.services.includes(selectedService);
+                const matchesBrand = !selectedBrand || shop.brands.includes(selectedBrand);
+
+                return matchesSearch && matchesCountry && matchesService && matchesBrand;
+            });
+
+            renderShops(filteredShops);
+        }
+
+        // Event listeners
+        document.getElementById('searchInput').addEventListener('input', applyFilters);
+        document.getElementById('countryFilter').addEventListener('change', applyFilters);
+        document.getElementById('serviceFilter').addEventListener('change', applyFilters);
+        document.getElementById('brandFilter').addEventListener('change', applyFilters);
+
+        // Initial render
+        renderShops(shopsData);
+    </script>
+</body>
+</html>
